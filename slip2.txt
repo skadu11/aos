@@ -1,0 +1,41 @@
+Write a C program that catches the ctrl-c (SIGINT) signal for the first time and 
+display the appropriate message and exits on pressing ctrl-c again.
+#include <stdio.h>
+#include <stdlib.h>
+#include <signal.h>
+// Global variable to track the number of times Ctrl-C is pressed
+int ctrlCCount = 0;
+// Signal handler function
+void sigintHandler(int signum) 
+{
+ if (signum == SIGINT) 
+{
+ if (ctrlCCount == 0) 
+{
+ printf("Ctrl-C pressed. Press again to exit.\n");
+ ctrlCCount++;
+ }
+else 
+{
+ printf("Exiting...\n");
+ exit(EXIT_SUCCESS);
+ }
+ }
+}
+int main() {
+ // Register the signal handler for SIGINT
+ if (signal(SIGINT, sigintHandler) == SIG_ERR) 
+{
+ perror("Failed to register signal handler");
+ return EXIT_FAILURE;
+ }
+ printf("Press Ctrl-C to trigger the signal handler.\n");
+ // Infinite loop to keep the program running
+ while (1) 
+{
+ // Do some work or sleep here
+ }
+ return EXIT_SUCCESS; // Note: This line will not be reached due to the 
+infinite loop
+}
+S
